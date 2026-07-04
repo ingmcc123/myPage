@@ -1,0 +1,23 @@
+{
+  "name": "mood-map-service",
+  "version": "1.0.0",
+  "private": true,
+  "description": "기분 기반 메뉴 추천 + 네이버 지도 위치 안내 모바일 웹 서비스",
+  "main": "server/index.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js",
+    "test:e2e": "node test-e2e.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2"
+  },
+  "devDependencies": {
+    "playwright": "^1.61.1"
+  }
+}

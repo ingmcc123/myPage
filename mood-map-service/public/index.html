@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<meta name="theme-color" content="#ff6b4a" />
+<title>오늘 뭐 먹지? · 기분 맞춤 메뉴 추천</title>
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+<div id="app">
+
+  <header class="app-header">
+    <div class="app-header__title">
+      <span class="app-header__logo">🍽️</span>
+      <h1>오늘 뭐 먹지?</h1>
+    </div>
+    <button id="locateBtn" class="location-chip" type="button" title="현재 위치 다시 찾기">
+      <span class="location-chip__dot" id="locationDot"></span>
+      <span id="locationLabel">위치 확인 중…</span>
+    </button>
+  </header>
+
+  <section class="map-section" id="mapSection">
+    <div id="map" class="map"></div>
+    <div id="mapFallback" class="map-fallback hidden">
+      <p>🗺️ 네이버 지도를 표시할 수 없어요.</p>
+      <p class="map-fallback__hint">서버에 <code>NAVER_MAP_CLIENT_ID</code>가 설정되어 있는지 확인해주세요.</p>
+    </div>
+    <div id="mapLoading" class="map-loading">
+      <div class="spinner"></div>
+    </div>
+  </section>
+
+  <section class="search-section">
+    <form id="moodForm" class="mood-form" autocomplete="off">
+      <span class="mood-form__icon">💬</span>
+      <input
+        id="moodInput"
+        class="mood-form__input"
+        type="text"
+        maxlength="60"
+        placeholder="지금 기분이나 상황을 적어보세요 (예: 오늘따라 우울해)"
+      />
+      <button id="searchBtn" class="mood-form__submit" type="submit">
+        <span class="mood-form__submit-text">검색</span>
+        <span class="mood-form__spinner hidden"></span>
+      </button>
+    </form>
+    <p id="statusText" class="status-text"></p>
+  </section>
+
+  <section id="recommendSection" class="recommend-section hidden">
+    <div class="recommend-section__head">
+      <h2 id="recommendTitle">이런 메뉴 어때요?</h2>
+    </div>
+    <div id="menuList" class="menu-list" role="list"></div>
+
+    <div id="storeStrip" class="store-strip hidden">
+      <div class="store-strip__head">
+        <h3 id="storeStripTitle">근처 매장</h3>
+        <span id="storeModeBadge" class="badge hidden">데모 데이터</span>
+      </div>
+      <div id="storeList" class="store-list" role="list"></div>
+    </div>
+  </section>
+
+</div>
+
+<script src="js/app.js" defer></script>
+</body>
+</html>
